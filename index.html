@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07131d">
+  <title>ATLAS — Virtual Science Facility</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js"}}
+  </script>
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <div id="app">
+    <canvas id="world" aria-label="Interactive 3D science laboratory"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <button class="brand" id="homeBtn" aria-label="Return to facility lobby">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span><b>ATLAS</b><small>VIRTUAL SCIENCE FACILITY</small></span>
+      </button>
+      <div class="location"><span class="live-dot"></span><span id="locationName">CENTRAL ATRIUM</span></div>
+      <div class="top-actions">
+        <button class="icon-btn" id="helpBtn" title="How to explore">?</button>
+        <button class="sound-btn" id="motionBtn" title="Toggle ambient motion">MOTION <i></i></button>
+      </div>
+    </header>
+
+    <aside class="left-rail">
+      <div class="rail-label">FACILITY MAP</div>
+      <button class="rail-item active" data-view="hub"><span>⌂</span><small>LOBBY</small></button>
+      <button class="rail-item" data-dept="chemistry"><span>⚗</span><small>CHEM</small></button>
+      <button class="rail-item" data-dept="physics"><span>⌁</span><small>PHYS</small></button>
+      <button class="rail-item" data-dept="biology"><span>✿</span><small>BIO</small></button>
+      <button class="rail-item" data-dept="astronomy"><span>✧</span><small>SPACE</small></button>
+      <button class="rail-item" data-dept="engineering"><span>⌘</span><small>ENG</small></button>
+      <button class="rail-item" data-dept="mathematics"><span>∑</span><small>MATH</small></button>
+    </aside>
+
+    <main class="overlay">
+      <section class="intro-panel" id="hubPanel">
+        <div class="eyebrow"><span class="eyebrow-line"></span> YOUR CURIOSITY, IN MOTION</div>
+        <h1>Enter the<br><em>unknown.</em></h1>
+        <p class="intro-copy">A living science facility. Choose a department, explore its workspaces, and experiment with the systems inside.</p>
+        <div class="hub-stats">
+          <div><b>06</b><small>DEPARTMENTS</small></div>
+          <div><b>∞</b><small>THINGS TO DISCOVER</small></div>
+          <div><b>01</b><small>RULE: STAY CURIOUS</small></div>
+        </div>
+        <button class="primary-btn" id="exploreBtn">EXPLORE THE FACILITY <span>↗</span></button>
+      </section>
+
+      <section class="department-panel hidden" id="departmentPanel">
+        <button class="back-link" id="backToHub">← FACILITY LOBBY</button>
+        <div class="eyebrow" id="deptCode">DEPARTMENT 01 / 06</div>
+        <h2 id="deptTitle">Chemistry<br><em>laboratory.</em></h2>
+        <p id="deptDescription"></p>
+        <div class="room-status"><span class="live-dot"></span><span id="roomStatus">SYSTEMS ONLINE</span></div>
+        <div class="station-list" id="stationList"></div>
+        <div class="panel-hint">SELECT A WORKSTATION TO BEGIN</div>
+      </section>
+    </main>
+
+    <div class="bottom-hud" id="bottomHud">
+      <div class="hud-coordinates"><span class="crosshair">⌖</span><span id="hudText">ATRIUM / OVERVIEW</span></div>
+      <div class="hud-tip"><span class="mouse-icon">◎</span> DRAG TO LOOK <span class="sep">·</span> SELECT A GLOWING STATION</div>
+    </div>
+
+    <div class="interaction-toast" id="toast"></div>
+
+    <div class="modal-backdrop hidden" id="modalBackdrop">
+      <section class="sim-modal" role="dialog" aria-modal="true" aria-labelledby="simTitle">
+        <div class="modal-top">
+          <div><div class="eyebrow" id="simCategory">INTERACTIVE WORKSTATION</div><h3 id="simTitle">Experiment</h3></div>
+          <button class="close-btn" id="closeModal" aria-label="Close">×</button>
+        </div>
+        <div class="sim-content" id="simContent"></div>
+      </section>
+    </div>
+
+    <div class="help-backdrop hidden" id="helpBackdrop">
+      <div class="help-card">
+        <button class="close-btn" id="closeHelp">×</button>
+        <div class="eyebrow">FIELD GUIDE / 001</div>
+        <h3>How to explore</h3>
+        <p>Move around the 3D room by dragging. Scroll or pinch to zoom. Tap a glowing workstation to inspect it. Use the facility map on the left to jump between departments.</p>
+        <p>Inside a workstation, try changing the controls. Your experiments update the simulation in real time.</p>
+        <button class="primary-btn" id="gotIt">GOT IT <span>↗</span></button>
+      </div>
+    </div>
+    <div class="loading-screen" id="loadingScreen">
+      <div class="loader-mark"><span></span><span></span><span></span></div>
+      <b>ATLAS</b><small>INITIALIZING FACILITY</small>
+      <div class="load-track"><i></i></div>
+    </div>
+  </div>
+</body>
+</html>
